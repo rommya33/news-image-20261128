@@ -796,11 +796,11 @@ function heroes() {
     rect(h.x, y + 92, w, 1, GREY);
     let cy = y + 96;
     drawText(G, h.kicker, h.x, cy, 9.5, RED, { weight: 1.35 });
-    cy += 16;
+    cy += 14;
     drawText(G, h.head, h.x, cy, 14, INK, { weight: 1.45 });
-    cy += 18;
+    cy += 22;
     drawText(G, h.sub, h.x, cy, 11, NAVY, { weight: 1.35 });
-    cy += 15;
+    cy += 17;
     drawPara(G, h.body, h.x, cy, 11, w, INK, { lh: 13.5, maxLines: 3 });
     drawText(G, h.src, h.x, y + 192, 9, GREY_D, { weight: 1.2 });
     vline(h.x + w + 4, y, y + 196, LIGHT, 1);
@@ -954,7 +954,7 @@ function mids() {
     { n: 13, head: "BLACK FRIDAY: RECORD $13.1B SALES", body: "Online sales +11.1% YoY; peak ~$14m a minute.", src: "Adobe · REPORTED", icon: iconBag },
   ];
   const cols = 3, colW = 320, gap = 8;
-  const rowH = 36;
+  const rowH = 37;
   list.forEach((m, i) => {
     const col = i % cols, row = Math.floor(i / cols);
     const x = 24 + col * (colW + gap);
@@ -970,14 +970,14 @@ function mids() {
     drawText(G, m.head, tx + nw, y, 10.5, INK, { weight: 1.35 });
     const body = `${m.body} (${m.src})`;
     const lines = wrapText(body, 10, colW - 30, { weight: 1.1 }).slice(0, 2);
-    lines.forEach((ln, li) => drawText(G, ln, tx, y + 13 + li * 11, 10, GREY_D, { weight: 1.1 }));
+    lines.forEach((ln, li) => drawText(G, ln, tx, y + 12 + li * 11, 10, GREY_D, { weight: 1.1 }));
     if (row < 4) hline(x, x + colW - 4, y + 35, LIGHT2, 1);
   });
 }
 
 // ---------- also today ----------
 function alsoToday() {
-  const y0 = 666;
+  const y0 = 672;
   drawText(G, "ALSO TODAY", 24, y0, 13, INK, { weight: 1.45 });
   drawTextR(G, "25 MORE STORIES", 660, y0, 11, GREY_D, { weight: 1.3 });
   rule(24, 660, y0 + 16, 2);
@@ -1013,7 +1013,7 @@ function alsoToday() {
   items.forEach(([lead, rest], i) => {
     const col = i % cols, row = Math.floor(i / cols);
     const x = 24 + col * (colW + gap);
-    const y = 688 + row * rowH;
+    const y = 694 + row * rowH;
     const num = `${i + 1}.`;
     drawText(G, num, x, y, 9.5, RED, { weight: 1.4 });
     const nx = x + textW(num + " ", 9.5, { weight: 1.4 });
@@ -1068,13 +1068,13 @@ function worldMap(x0: number, y0: number, w: number, h: number) {
 
 function bottomRow() {
   // Right column: world map (top) + STILL TO COME box (below)
-  const y0 = 666;
+  const y0 = 672;
   drawText(G, "THE WORLD — WHERE IT HAPPENED", 672, y0, 13, INK, { weight: 1.45 });
   rule(672, 1000, y0 + 16, 2);
-  worldMap(672, 688, 328, 132);
-  drawText(G, "● HERO  ● MID  ● ALSO  ○ STILL TO COME", 672, 824, 9, GREY_D, { weight: 1.2 });
+  worldMap(672, 694, 328, 132);
+  drawText(G, "● HERO  ● MID  ● ALSO  ○ STILL TO COME", 672, 830, 9, GREY_D, { weight: 1.2 });
   // STILL TO COME box
-  const bx = 672, bw = 328, by = 830, bh = 114;
+  const bx = 672, bw = 328, by = 836, bh = 114;
   rect(bx, by, bw, bh, LIGHT2);
   rect(bx, by, bw, 1, GREY); rect(bx, by + bh - 1, bw, 1, GREY);
   rect(bx, by, 1, bh, GREY); rect(bx + bw - 1, by, 1, bh, GREY);
